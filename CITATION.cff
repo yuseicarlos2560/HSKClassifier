@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "HSK Lens: HSK 3.0 Text-Difficulty Analyzer"
+type: software
+authors:
+  - name: cgsalas
+repository-code: https://github.com/yuseicarlos2560/HSKClassifier
+url: https://github.com/yuseicarlos2560/HSKClassifier
+abstract: >-
+  A free, browser-based tool for estimating the linguistic difficulty of Chinese
+  texts using HSK 3.0 vocabulary, level-tagged grammar patterns, sentence length,
+  and clause complexity. Each estimate is accompanied by its supporting linguistic
+  evidence. Levels 7-9 are reported as one shared advanced band.
+keywords:
+  - Chinese as a second language
+  - HSK 3.0
+  - text difficulty
+  - vocabulary analysis
+  - grammar analysis
+version: 1.0.0
+date-released: 2026-12-16

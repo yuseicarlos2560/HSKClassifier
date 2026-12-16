@@ -1,0 +1,11 @@
+Vocabulary
+Source: https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset
+File: data/hsk-3.0-all.json
+Edition: November 2025 HSK examination syllabus
+The app maps 11,000 syllabus entries to 10,896 distinct written forms. Levels 7–9 remain one shared band. Source syllabus rights remain with their respective rights holders; see the source repository's LICENSE.md.
+
+Grammar references
+Source: https://github.com/krmanik/HSK-3.0
+Files: New HSK (2025)/HSK Grammar/json/HSK 1.json through HSK 7-9.json
+Edition: 2025 HSK grammar outline
+The high-confidence regular expressions in src/grammar-patterns.js are derived from these level-tagged outlines. The downloaded reference JSON files are retained in src/data/grammar for traceability.

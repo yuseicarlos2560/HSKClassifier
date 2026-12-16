@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free, private, browser-local Chinese sentence classification by HSK 3.0 level." />
+    <title>HSK Lens · Chinese level classifier</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232c5545%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22>级</text></svg>" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand-mark" aria-hidden="true">级</div>
+        <div>
+          <p class="eyebrow">LOCAL LANGUAGE LAB</p>
+          <h1>HSK Lens</h1>
+          <p class="subtitle">Estimate the HSK 3.0 level of Chinese text through vocabulary, grammar, and sentence structure.</p>
+        </div>
+        <div class="privacy-pill"><span></span> Runs in your browser</div>
+      </header>
+
+      <section class="workspace" aria-labelledby="input-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">01</span>
+            <h2 id="input-heading">Add Chinese text</h2>
+          </div>
+          <span class="scale-label">HSK 3.0 · Levels 1–9</span>
+        </div>
+
+        <label class="sr-only" for="source-text">Chinese entries, one numbered entry per line</label>
+        <textarea id="source-text" spellcheck="false"></textarea>
+
+        <div class="input-footer">
+          <div class="file-actions">
+            <label class="text-button" for="file-input">Upload .txt</label>
+            <input id="file-input" type="file" accept=".txt,text/plain" />
+            <button class="text-button" id="load-sample" type="button">Restore example</button>
+            <span id="entry-count">0 entries</span>
+          </div>
+          <button id="classify-button" class="primary-button" type="button">
+            <span id="button-label">Analyze entries</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="model-note">Instant rule-based analysis · No model download · Text never leaves this device.</p>
+        <p id="status-message" class="status-message" role="status"></p>
+      </section>
+
+      <section id="results-section" class="results-section hidden" aria-labelledby="results-heading">
+        <div class="section-heading results-title">
+          <div>
+            <span class="step">02</span>
+            <h2 id="results-heading">Classification</h2>
+          </div>
+          <span id="runtime-label" class="scale-label"></span>
+        </div>
+        <div id="results" class="results"></div>
+        <p class="accuracy-note">Deterministic estimates using the November 2025 HSK 3.0 syllabus. Levels 7–9 share one official vocabulary and grammar band. Validate against labelled texts before using these levels for assessment.</p>
+      </section>
+
+      <footer>
+        <span>HSK Lens</span>
+        <span>HSK 3.0 vocabulary & grammar rules · No API key · No usage fees</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
