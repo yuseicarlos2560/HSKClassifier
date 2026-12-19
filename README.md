@@ -7,7 +7,7 @@ The analyzer uses vocabulary lists, level-tagged grammar patterns, sentence leng
 ## Features
 
 - Separate HSK estimates for **vocabulary**, **grammar**, and **sentence structure**
-- An overall estimate based on the highest required component
+- An overall estimate based on the highest component, plus the arithmetic mean of all three component scores
 - Vocabulary distribution and advanced-token evidence
 - Matched HSK grammar patterns
 - Paste text or upload a `.txt` file
@@ -41,7 +41,7 @@ The production files are generated in `dist/`.
 1. Paste Chinese text into the input area or select **Upload .txt**.
 2. Use one numbered or unnumbered entry per non-empty line. Numeric prefixes such as `1.` are removed automatically.
 3. Select **Analyze entries**.
-4. Review the overall level and the three component estimates.
+4. Review the maximum level, the average component score, and the three component estimates.
 5. Expand **Vocabulary & grammar evidence** to inspect the words, distribution, and grammar matches.
 
 Select **Restore example** to reload the nine entries from [`example.txt`](example.txt).
@@ -50,17 +50,17 @@ Select **Restore example** to reload the nine entries from [`example.txt`](examp
 
 The included examples currently produce:
 
-| Entry | Overall | Vocabulary | Grammar | Structure |
-| --- | --- | --- | --- | --- |
-| 1 | HSK 6 | HSK 6 | HSK 1 | HSK 2 |
-| 2 | HSK 6 | HSK 6 | HSK 3 | HSK 3 |
-| 3 | HSK 5 | HSK 5 | HSK 1 | HSK 2 |
-| 4 | HSK 5 | HSK 5 | HSK 3 | HSK 3 |
-| 5 | HSK 4 | HSK 4 | HSK 2 | HSK 3 |
-| 6 | HSK 5 | HSK 5 | HSK 1 | HSK 5 |
-| 7 | HSK 5 | HSK 5 | HSK 4 | HSK 3 |
-| 8 | HSK 6 | HSK 6 | HSK 1 | HSK 3 |
-| 9 | HSK 6 | HSK 6 | HSK 1 | HSK 4 |
+| Entry | Maximum | Average | Vocabulary | Grammar | Structure |
+| --- | --- | --- | --- | --- | --- |
+| 1 | HSK 6 | HSK 3.0 | HSK 6 | HSK 1 | HSK 2 |
+| 2 | HSK 6 | HSK 4.0 | HSK 6 | HSK 3 | HSK 3 |
+| 3 | HSK 5 | HSK 2.7 | HSK 5 | HSK 1 | HSK 2 |
+| 4 | HSK 5 | HSK 3.7 | HSK 5 | HSK 3 | HSK 3 |
+| 5 | HSK 4 | HSK 3.0 | HSK 4 | HSK 2 | HSK 3 |
+| 6 | HSK 5 | HSK 3.7 | HSK 5 | HSK 1 | HSK 5 |
+| 7 | HSK 5 | HSK 4.0 | HSK 5 | HSK 4 | HSK 3 |
+| 8 | HSK 6 | HSK 3.3 | HSK 6 | HSK 1 | HSK 3 |
+| 9 | HSK 6 | HSK 3.7 | HSK 6 | HSK 1 | HSK 4 |
 
 These are rule-based estimates, not reference labels.
 
@@ -82,9 +82,11 @@ The grammar estimate is the highest level among the matched patterns. The curren
 
 The structure estimate considers the longest sentence and its number of clauses, using Chinese punctuation and character counts. Longer sentences with more clauses receive higher estimates.
 
-### Overall level
+### Maximum and average levels
 
 The overall estimate is the highest of the vocabulary, grammar, and structure estimates. This conservative rule highlights the component that may require the most advanced knowledge.
+
+The app also reports the arithmetic mean of the three numeric component scores, rounded to one decimal place for display. For this calculation only, the shared HSK 7–9 band has the numeric value 7. For example, component scores of 6, 3, and 7–9 give an average of HSK 5.3.
 
 HSK 7, 8, and 9 share one official vocabulary and grammar band, so the app reports **HSK 7–9** rather than inventing separate advanced word lists.
 
@@ -99,7 +101,7 @@ Additional attribution and file details are recorded in [`src/data/SOURCES.txt`]
 
 A methods section could describe the tool as follows:
 
-> Chinese texts were analysed using HSK Lens, a syllabus-based tool that estimates text difficulty from vocabulary, grammar patterns, sentence length, and clause complexity. The tool reports separate component estimates and the linguistic evidence supporting each result. Overall classifications were treated as approximate indicators of text difficulty rather than measures of individual learners' language proficiency.
+> Chinese texts were analysed using HSK Lens, a syllabus-based tool that estimates text difficulty from vocabulary, grammar patterns, sentence length, and clause complexity. For each text, the tool reports the three component estimates, their arithmetic mean, and the maximum component level, together with the supporting linguistic evidence. The shared HSK 7–9 band is counted as 7 when calculating the mean. All classifications were treated as approximate indicators of text difficulty rather than measures of individual learners' language proficiency.
 
 ## Limitations
 

@@ -156,12 +156,14 @@ export function analyzeEntry(text) {
     grammar: analyzeGrammar(text),
     structure: analyzeStructure(text),
   };
-  const level = Math.max(...Object.values(aspects).map((aspect) => aspect.level));
+  const scores = Object.values(aspects).map((aspect) => aspect.level);
+  const level = Math.max(...scores);
+  const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
   const drivers = Object.entries(aspects)
     .filter(([, aspect]) => aspect.level === level)
     .map(([name]) => name);
   return {
-    overall: { level, label: levelLabel(level), drivers },
+    overall: { level, label: levelLabel(level), average, drivers },
     aspects,
   };
 }

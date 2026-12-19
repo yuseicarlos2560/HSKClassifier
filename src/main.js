@@ -86,8 +86,14 @@ function renderResults(results) {
       <div class="result-topline">
         <span class="entry-number">ENTRY ${String(result.id).padStart(2, "0")}</span>
         <div class="level-result">
-          <span>${result.overall.label}</span>
-          <small>highest required component</small>
+          <div class="average-result">
+            <strong>HSK ${result.overall.average.toFixed(1)}</strong>
+            <small>average of components</small>
+          </div>
+          <div class="maximum-result">
+            <strong>${result.overall.label}</strong>
+            <small>maximum</small>
+          </div>
         </div>
       </div>
       <p class="chinese-text">${escapeHtml(result.text)}</p>
